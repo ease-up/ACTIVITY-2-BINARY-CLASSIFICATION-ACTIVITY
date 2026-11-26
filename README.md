@@ -1,6 +1,6 @@
 # Binary Classification of Authentic and Forged Banknotes Using Logistic Regression
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Rushikesh3112/ACTIVITY-2-BINARY-CLASSIFICATION-ACTIVITY/blob/main/binary_classification_banknote_analysis.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ease-up/ACTIVITY-2-BINARY-CLASSIFICATION-ACTIVITY/blob/main/2nd_activity.ipynb)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.2%2B-orange.svg)](https://scikit-learn.org/)
 [![Status](https://img.shields.io/badge/Status-Completed-success.svg)]()
@@ -134,10 +134,12 @@ All reported values correspond strictly to the actual outputs produced by the ex
 ### 1. Learned Model Parameters
 * **Intercept ($\beta_0$):** **`-1.042330`**
 * **Standardized Feature Weights ($\beta_j$):**
-  * `variance`: **`-4.634709`** (primary discriminative feature; higher variance heavily reduces forgery odds)
-  * `skewness`: **`-4.738573`** (strong negative association)
-  * `curtosis`: **`-4.397133`** (strong negative association)
-  * `entropy`: **`+0.235465`** (minor positive association)
+  * `skewness`: **`-4.738573`** (largest absolute coefficient magnitude; higher values strongly associate with lower forgery log-odds)
+  * `variance`: **`-4.634709`** (strong negative association with forgery log-odds)
+  * `curtosis`: **`-4.397133`** (strong negative association with forgery log-odds)
+  * `entropy`: **`+0.235465`** (modest positive contribution when other features are held constant)
+
+> **Statistical Interpretation:** Among the standardized attributes, `skewness` exhibits the largest absolute coefficient magnitude ($|-4.738573|$), followed closely by `variance` ($|-4.634709|$) and `curtosis` ($|-4.397133|$). These weights indicate statistical associations within the fitted model rather than causal relationships.
 
 ### 2. Confusion Matrix Breakdown ($t = 0.5$)
 On the held-out stratified test set of $270$ samples ($148$ Authentic, $122$ Forged):
@@ -185,10 +187,10 @@ ACTIVITY-2-BINARY-CLASSIFICATION-ACTIVITY/
 ├── .gitignore                                      # Standard Git ignore rules for Python & Jupyter
 ├── README.md                                       # Comprehensive project documentation (this file)
 ├── requirements.txt                                # Pinned Python dependencies for reproducibility
-├── binary_classification_banknote_analysis.ipynb   # Polished, student-friendly, fully documented notebook
-├── 2nd_activity.ipynb                              # Original untouched submission notebook
-└── original/
-    └── 2nd_activity.ipynb                          # Preserved identical backup of the original notebook
+├── 2nd_activity.ipynb                              # Polished submission notebook (with verified documentation corrections)
+├── original/
+│   └── 2nd_activity.ipynb                          # Preserved identical backup copy of the original notebook
+└── binary_classification_banknote_analysis.ipynb   # Companion notebook (fully formatted with separate Markdown explanations)
 ```
 
 ---
@@ -196,27 +198,33 @@ ACTIVITY-2-BINARY-CLASSIFICATION-ACTIVITY/
 ## How to Run the Project
 
 ### Option A: Open Directly in Google Colab (Recommended)
-Click the badge below to run the complete notebook in your browser with zero local configuration:
+Click the badge below to run the submission notebook in your browser with zero local configuration:
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Rushikesh3112/ACTIVITY-2-BINARY-CLASSIFICATION-ACTIVITY/blob/main/binary_classification_banknote_analysis.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ease-up/ACTIVITY-2-BINARY-CLASSIFICATION-ACTIVITY/blob/main/2nd_activity.ipynb)
 
 ### Option B: Run Locally via Git & Jupyter
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/Rushikesh3112/ACTIVITY-2-BINARY-CLASSIFICATION-ACTIVITY.git
+   git clone https://github.com/ease-up/ACTIVITY-2-BINARY-CLASSIFICATION-ACTIVITY.git
    cd ACTIVITY-2-BINARY-CLASSIFICATION-ACTIVITY
    ```
 
 2. **Create and activate a virtual environment:**
-   ```bash
+   ```powershell
    # Windows (PowerShell)
-   python -m venv venv
-   .\venv\Scripts\Activate.ps1
-
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+   ```cmd
+   # Windows (Command Prompt)
+   python -m venv .venv
+   .venv\Scripts\activate.bat
+   ```
+   ```bash
    # Linux / macOS
-   python3 -m venv venv
-   source venv/bin/activate
+   python3 -m venv .venv
+   source .venv/bin/activate
    ```
 
 3. **Install required dependencies:**
@@ -226,7 +234,7 @@ Click the badge below to run the complete notebook in your browser with zero loc
 
 4. **Launch Jupyter Notebook:**
    ```bash
-   jupyter notebook binary_classification_banknote_analysis.ipynb
+   jupyter notebook 2nd_activity.ipynb
    ```
 
 ---
@@ -234,6 +242,6 @@ Click the badge below to run the complete notebook in your browser with zero loc
 ## Key Takeaways & Conclusion
 
 1. **High Predictive Performance:** The Logistic Regression pipeline achieved **$98.52\%$ test accuracy** and **$100.00\%$ recall** ($0$ false negatives), vastly outperforming the majority baseline ($54.81\%$).
-2. **Dominant Feature:** Wavelet variance is the most critical feature differentiating genuine from forged currency; counterfeit notes lack high-frequency wavelet variance.
+2. **Key Predictive Features:** Standardized `skewness` ($-4.738573$), `variance` ($-4.634709$), and `curtosis` ($-4.397133$) exhibit the largest negative coefficients in the model, indicating that higher wavelet energy, skewness, and kurtosis strongly associate with authentic banknotes.
 3. **Leakage-Free Standard:** Combining `StandardScaler` and `LogisticRegression` inside a Scikit-learn `Pipeline` provides a reproducible and robust template for real-world tabular classification.
 4. **Model Limitations:** The model assumes stationary printing standards and optical scanner invariance. If currency substrate materials change (e.g., polymer notes), model recalibration is required.
