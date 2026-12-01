@@ -245,3 +245,9 @@ Click the badge below to run the submission notebook in your browser with zero l
 2. **Key Predictive Features:** Standardized `skewness` ($-4.738573$), `variance` ($-4.634709$), and `curtosis` ($-4.397133$) exhibit the largest negative coefficients in the model, indicating that higher wavelet energy, skewness, and kurtosis strongly associate with authentic banknotes.
 3. **Leakage-Free Standard:** Combining `StandardScaler` and `LogisticRegression` inside a Scikit-learn `Pipeline` provides a reproducible and robust template for real-world tabular classification.
 4. **Model Limitations:** The model assumes stationary printing standards and optical scanner invariance. If currency substrate materials change (e.g., polymer notes), model recalibration is required.
+
+---
+
+## Faculty Reference
+
+* [Faculty GitHub Profile](https://github.com/complexiota)
